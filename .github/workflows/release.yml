@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Publish a version tag only if it points to this full commit SHA. Leave blank to validate.
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -27,6 +33,13 @@ jobs:
           node-version: "24"
           cache: npm
 
+      - &prepare-release
+        name: Prepare dispatched release version
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: node scripts/prepare-release.mjs
+
       - name: Install Linux desktop dependencies
         run: |
           sudo apt-get update
@@ -42,6 +55,7 @@ jobs:
         run: npm audit --audit-level=high
 
       - name: Verify tag and application versions
+        if: github.ref_type == 'tag'
         shell: bash
         run: |
           tag_version="${GITHUB_REF_NAME#v}"
@@ -75,6 +89,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+      - *prepare-release
       - name: Run browser and visual regression tests
         run: npm run test:e2e:docker
       - name: Upload browser test report
@@ -90,6 +105,10 @@ jobs:
   create_release:
     name: Create draft release
     needs: [validate, ui]
+    if: >-
+      github.ref_type == 'tag' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.release_sha == github.sha))
     runs-on: ubuntu-22.04
     permissions:
       contents: write
@@ -178,6 +197,8 @@ jobs:
         with:
           node-version: "24"
           cache: npm
+
+      - *prepare-release
 
       - name: Install macOS Rust targets
         if: runner.os == 'macOS'
@@ -286,6 +307,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - *prepare-release
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1

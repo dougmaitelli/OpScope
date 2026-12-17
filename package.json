@@ -11,6 +11,7 @@
     "@types/node": "26.6.11"
   },
   "scripts": {
+    "hooks": "sh scripts/install-hooks.sh",
     "build": "npm run contracts:check && cargo build --workspace && npm run build --workspace @opscope/web",
     "check": "npm run contracts:check && cargo fmt --all --check && cargo clippy --workspace --all-targets --all-features -- -D warnings && cargo test --workspace --all-targets && npm run check --workspace @opscope/web",
     "contracts:check": "cargo run --quiet -p opscope-core --bin export-contracts -- check",

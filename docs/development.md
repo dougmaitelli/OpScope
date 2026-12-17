@@ -35,6 +35,17 @@ npm run desktop:dev
 This starts the shared frontend and Tauri shell; it does not need the HTTP
 server. The Tauri CLI is installed locally by npm.
 
+## Commits and pull requests
+
+Use Conventional Commits for PR titles and direct commits to `master`, such
+as `fix: refresh workflow status` or `feat: add a repository filter`. Mark
+breaking changes with `!` before the colon in the PR title, even if a commit
+already includes a `BREAKING CHANGE:` footer.
+
+Run `npm run hooks` to install or refresh the
+[shared commit and push checks](https://github.com/dougmaitelli/gh-actions#install-local-hooks)
+in your clone.
+
 ## Checks and builds
 
 ```sh
@@ -101,11 +112,17 @@ boundaries, persistence, and source-module extension points.
 ## Continuous delivery
 
 [CI](../.github/workflows/ci.yml) runs on pushes and pull requests.
-[Release](../.github/workflows/release.yml) runs on `v*` tags and checks that
-the tag matches `Cargo.toml`, `package.json`, and
-`apps/desktop/tauri.conf.json`. Keep corresponding lockfile versions in sync
-when changing versions. Release creation also requires the browser integration
-and visual regression tests to pass.
+For manual releases, update `Cargo.toml`, both npm manifests, the lockfiles,
+and `apps/desktop/tauri.conf.json`. Run `npm run contracts:generate` before
+committing. Push a matching `vMAJOR.MINOR.PATCH` tag to start
+[Release](../.github/workflows/release.yml). Browser integration and visual
+regression tests must pass before publication.
+
+Automated patch builds use the tag version without changing the manifests on
+`master`. Check the latest published tag before choosing a manual release version.
+
+See the [monthly dependency release guide](https://github.com/dougmaitelli/gh-actions#schedule-monthly-patch-releases)
+for release criteria, previews, and recovery.
 
 The release job fetches the full Git history and generates notes for the tagged
 release with git-cliff using `cliff.toml`. It sets the draft release body from
