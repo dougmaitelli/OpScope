@@ -3051,7 +3051,7 @@ checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
 
 [[package]]
 name = "opscope-core"
-version = "0.10.1"
+version = "0.10.2"
 dependencies = [
  "async-trait",
  "chacha20poly1305",
@@ -3070,7 +3070,7 @@ dependencies = [
 
 [[package]]
 name = "opscope-desktop"
-version = "0.10.1"
+version = "0.10.2"
 dependencies = [
  "async-trait",
  "keyring",
@@ -3084,7 +3084,7 @@ dependencies = [
 
 [[package]]
 name = "opscope-server"
-version = "0.10.1"
+version = "0.10.2"
 dependencies = [
  "async-trait",
  "axum",
