@@ -61,21 +61,21 @@ Editing issues and approving PRs are not supported.
 <tr>
 <td width="50%">
 <a href="screenshots/workflows.png"><img src="screenshots/workflows.png" alt="Workflows grouped by repository with run status and history"></a>
-<p><em>Workflows — latest and previous runs grouped by repository, with running, passed, and failed states.</em></p>
+<p><em>Workflows: latest and previous runs grouped by repository, with running, passed, and failed states.</em></p>
 </td>
 <td width="50%">
 <a href="screenshots/pull-requests.png"><img src="screenshots/pull-requests.png" alt="Pull requests with review and check status"></a>
-<p><em>Pull requests — reviews, checks, and merge readiness across repositories.</em></p>
+<p><em>Pull requests: reviews, checks, and merge readiness across repositories.</em></p>
 </td>
 </tr>
 <tr>
 <td width="50%">
 <a href="screenshots/issues.png"><img src="screenshots/issues.png" alt="Issues with labels, assignments, and discussion counts"></a>
-<p><em>Issues — open issues grouped by repository, with labels, assignees, and discussion counts.</em></p>
+<p><em>Issues: open issues grouped by repository, with labels, assignees, and discussion counts.</em></p>
 </td>
 <td width="50%">
 <a href="screenshots/activity.png"><img src="screenshots/activity.png" alt="Combined workflow, pull request, and issue activity"></a>
-<p><em>Activity — workflow runs, pull request changes, and issue events in one timeline.</em></p>
+<p><em>Activity: workflow runs, pull request changes, and issue events in one timeline.</em></p>
 </td>
 </tr>
 </table>
@@ -328,7 +328,7 @@ subjects alone do not enable authentication.
 Without an allowed-subject list, restrict admission through the identity
 provider's client policy. OIDC controls access to the installation, not
 individual connections: every admitted user shares the same data and
-credentials. The source token owner—not the OIDC login—defines “me.”
+credentials. The source token owner, not the OIDC login, defines “me.”
 
 ### Apprise notifications
 

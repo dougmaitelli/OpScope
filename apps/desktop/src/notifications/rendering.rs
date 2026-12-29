@@ -77,7 +77,7 @@ mod tests {
                 kind: WorkItemKind::PullRequest,
                 transition: WorkItemTransition::Merged,
                 number: 42,
-                title: "Fix — login".into(),
+                title: "Fix login".into(),
                 url: "https://example.test/pull/42".into(),
             },
             WorkItemEvent {
@@ -92,7 +92,7 @@ mod tests {
             render(&notification),
             (
                 "🔔 2 updates in owner/project".into(),
-                "PR #42 merged: Fix — login\nIssue #7 reopened: Crash".into()
+                "PR #42 merged: Fix login\nIssue #7 reopened: Crash".into()
             )
         );
     }

@@ -108,19 +108,19 @@ export function IssuesPage() {
         stats={[
           {
             label: "Open issues",
-            value: unavailable ? "—" : issues.length,
+            value: unavailable ? "-" : issues.length,
             actionLabel: "Show all open issues",
             onSelect: !unavailable && issues.length > 0 ? () => selectAssignment("all") : undefined,
           },
           {
             label: "Assigned",
-            value: unavailable ? "—" : assigned,
+            value: unavailable ? "-" : assigned,
             actionLabel: `Show ${assigned} assigned issue${assigned === 1 ? "" : "s"}`,
             onSelect: !unavailable && assigned > 0 ? () => selectAssignment("assigned") : undefined,
           },
           {
             label: "Unassigned",
-            value: unavailable ? "—" : unassigned,
+            value: unavailable ? "-" : unassigned,
             actionLabel: `Show ${unassigned} unassigned issue${unassigned === 1 ? "" : "s"}`,
             onSelect:
               !unavailable && unassigned > 0 ? () => selectAssignment("unassigned") : undefined,

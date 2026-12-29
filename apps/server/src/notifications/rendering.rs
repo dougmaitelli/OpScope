@@ -25,7 +25,7 @@ pub(super) fn render(notification: &Notification) -> (String, String) {
                         WorkItemTransition::Reopened => "reopened",
                     };
                     format!(
-                        "{kind} #{} {transition}: {} — {}",
+                        "{kind} #{} {transition}: {} - {}",
                         event.number, event.title, event.url
                     )
                 })
@@ -81,7 +81,7 @@ mod tests {
                 kind: WorkItemKind::PullRequest,
                 transition: WorkItemTransition::Merged,
                 number: 42,
-                title: "Fix — login".into(),
+                title: "Fix login".into(),
                 url: "https://example.test/pull/42".into(),
             },
             WorkItemEvent {
@@ -92,7 +92,7 @@ mod tests {
                 url: "https://example.test/issues/7".into(),
             },
         ]));
-        assert_eq!(render(&notification), ("OpScope - 🔔 2 updates in owner/project".into(), "PR #42 merged: Fix — login — https://example.test/pull/42\nIssue #7 reopened: Crash — https://example.test/issues/7".into()));
+        assert_eq!(render(&notification), ("OpScope - 🔔 2 updates in owner/project".into(), "PR #42 merged: Fix login - https://example.test/pull/42\nIssue #7 reopened: Crash - https://example.test/issues/7".into()));
     }
 
     #[test]

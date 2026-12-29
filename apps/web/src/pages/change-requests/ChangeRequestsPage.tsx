@@ -114,7 +114,7 @@ export function ChangeRequestsPage() {
         busy={loading || refreshing}
         stats={totals.map((total) => ({
           label: total.label,
-          value: unavailable ? "—" : total.count,
+          value: unavailable ? "-" : total.count,
           tone: total.status === "attention" ? "failing" : "idle",
           actionLabel:
             total.status === "all"

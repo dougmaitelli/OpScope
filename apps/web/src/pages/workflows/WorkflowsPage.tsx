@@ -151,17 +151,17 @@ export function WorkflowsPage() {
         tone={statusTone}
         busy={loading || backgroundSyncing}
         stats={[
-          { label: "Workflows", value: error ? "—" : workflows.length },
+          { label: "Workflows", value: error ? "-" : workflows.length },
           {
             label: "Running",
-            value: error ? "—" : running,
+            value: error ? "-" : running,
             tone: "running",
             actionLabel: `Show ${running} running workflow${running === 1 ? "" : "s"}`,
             onSelect: !error && running > 0 ? () => updateFilters("", "running") : undefined,
           },
           {
             label: "Failing",
-            value: error ? "—" : failing,
+            value: error ? "-" : failing,
             tone: "failing",
             actionLabel: `Show ${failing} failing workflow${failing === 1 ? "" : "s"}`,
             onSelect: !error && failing > 0 ? () => updateFilters("", "failing") : undefined,

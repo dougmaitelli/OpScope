@@ -30,7 +30,6 @@
     "screenshots:docker": "sh scripts/screenshots-docker.sh"
   },
   "allowScripts": {
-    "esbuild@0.28.2": true,
     "fsevents@2.3.3": false
   }
 }
